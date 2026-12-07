@@ -8,13 +8,13 @@ class Image_Ascii():
         image_path = filedialog.askopenfilename(title='Enter Image directory', initialdir=Path.home(),
                                                 filetypes=[('Image files', '*.jpg *.png *.jpeg *.webp'),
                                                            ('All files', '*.*')])
-        print(f"Image_Path: {image_path}")
+        print(f"  Give Image_Path: {image_path}")
 
         self.image = Image.open(image_path).convert('RGBA')
         self.new_size = None
 
-        self.characters = int(input('Enter Characters per line (200 average quality, 250 ideal quality , 300 for a better quality, 350/400 for best quality): ').strip())
-        self.version = input('Do you want a colored version [y/N]: ').lower()
+        self.characters = int(input('  Enter Characters per line (200 average quality, 250 ideal quality , 300 for a better quality, 350/400 for best quality): ').strip())
+        self.version = input('  Do you want a colored version [y/N]: ').lower()
 
         self.brightness_values = []
         self.chars = " .'`^,:;Il!i<~+_-?[}{1)(|/tfjrxuvczXYJCLQ0OZmwqpdbkhao*#MW&8%B@$"
