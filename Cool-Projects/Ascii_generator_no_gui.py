@@ -1,21 +1,23 @@
 from PIL import Image
 from tkinter import filedialog
 from pathlib import Path
-import sys
+from colorama import Fore, Back, Style, just_fix_windows_console
 
 class Image_Ascii():
     def __init__(self):
-        print('Enter Image Path')
+        just_fix_windows_console()
+        print()
+        print(Fore.GREEN + ' Enter Image Path' + Style.RESET_ALL)
         image_path = filedialog.askopenfilename(title='Enter Image directory', initialdir=Path.home(),
                                                 filetypes=[('Image files', '*.jpg *.png *.jpeg *.webp'),
                                                            ('All files', '*.*')])
-        print(f"  Give Image_Path: {image_path}")
+        print(Fore.RED + f" Image_Path: {image_path}" + Style.RESET_ALL)
 
         self.image = Image.open(image_path).convert('RGBA')
         self.new_size = None
 
-        self.characters = int(input('  Enter Characters per line (200 average quality, 250 ideal quality , 300 for a better quality, 350/400 for best quality): ').strip())
-        self.version = input('  Do you want a colored version [y/N]: ').lower()
+        self.characters = int(input(Fore.GREEN + f' Enter Characters per line (200 average quality, 250 ideal quality , 300 for a better quality, 350/400 for best quality): ' + Style.RESET_ALL).strip())
+        self.version = input(Fore.GREEN + ' Do you want a colored version [y/N]: ' + Style.RESET_ALL).lower()
 
         self.brightness_values = []
         self.chars = " .'`^,:;Il!i<~+_-?[}{1)(|/tfjrxuvczXYJCLQ0OZmwqpdbkhao*#MW&8%B@$"
@@ -67,4 +69,8 @@ class Image_Ascii():
 
 if __name__ == '__main__':
     try: Image_Ascii().run()
-    except Exception: sys.exit()
+    except KeyboardInterrupt:
+        print("Exiting run")
+    except Exception as e:
+        print(e)
+        print("Exiting run")
