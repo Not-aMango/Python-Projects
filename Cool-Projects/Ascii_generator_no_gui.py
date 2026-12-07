@@ -1,6 +1,7 @@
 from PIL import Image
 from tkinter import filedialog
 from pathlib import Path
+import sys
 
 class Image_Ascii():
     def __init__(self):
@@ -65,4 +66,5 @@ class Image_Ascii():
         else:self.ascii_generator_uncolored()
 
 if __name__ == '__main__':
-    Image_Ascii().run()
+    try: Image_Ascii().run()
+    except Exception: sys.exit()
